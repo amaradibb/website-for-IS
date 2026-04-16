@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flower Catch Game</title>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+
+        /* 🌤️ cartoon sky */
+        background: linear-gradient(
+            to bottom,
+            #6ec6ff 0%,
+            #bde7ff 45%,
+            #eaffea 100%
+        );
+    }
+
+    /* 🌞 Sun */
+    #sun {
+        position: fixed;
+        top: 40px;
+        right: 60px;
+        width: 90px;
+        height: 90px;
+        background: radial-gradient(circle, #fff7a8, #ffd54f);
+        border-radius: 50%;
+        box-shadow: 0 0 50px rgba(255, 213, 79, 0.8);
+        z-index: 0;
+    }
+
+    /* ☁️ Clouds */
+    .cloud {
+        position: absolute;
+        background: white;
+        border-radius: 50px;
+        opacity: 0.85;
+        animation: drift 35s linear infinite;
+        z-index: 1;
+    }
+
+    .cloud::before,
+    .cloud::after {
+        content: "";
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+    }
+
+    .cloud::before {
+        width: 60%;
+        height: 60%;
+        top: -20%;
+        left: 10%;
+    }
+
+    .cloud::after {
+        width: 70%;
+        height: 70%;
+        top: -30%;
+        right: 10%;
+    }
+
+    @keyframes drift {
+        from { transform: translateX(-200px); }
+        to { transform: translateX(120vw); }
+    }
+
+    /* 🌿 Hills */
+    #hill2 {
+        position: fixed;
+        bottom: 60px;
+        width: 120%;
+        height: 180px;
+        background: #66bb6a;
+        border-radius: 50%;
+        left: -10%;
+        z-index: 1;
+    }
+
+    #ground {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        height: 140px;
+        background: #4caf50;
+        border-top-left-radius: 60% 40%;
+        border-top-right-radius: 60% 40%;
+        z-index: 2;
+    }
+
+    /* 🎮 Game elements */
+    #basket {
+        position: absolute;
+        bottom: 60px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 50px;
+        z-index: 10;
+    }
+
+    .flower {
+        position: absolute;
+        top: 0;
+        font-size: 35px;
+        z-index: 9;
+    }
+
+    #score, #skulls {
+        position: fixed;
+        top: 10px;
+        font-size: 24px;
+        color: #222;
+        font-weight: bold;
+        z-index: 20;
+    }
+
+    #score { left: 10px; }
+    #skulls { right: 10px; }
+
+    #legend {
+        position: fixed;
+        top: 50px;
+        left: 10px;
+        background: rgba(255,255,255,0.85);
+        padding: 10px;
+        border-radius: 10px;
+        font-size: 16px;
+        z-index: 20;
+    }
+
+    #gameOverScreen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        color: white;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-size: 32px;
+        z-index: 1000;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 20px;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+
+    /* 🎮 Tutorial */
+    #tutorialOverlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+    }
+
+    #tutorialBox {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        max-width: 320px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🌞 Sun -->
+<div id="sun"></div>
+
+<!-- ☁️ Clouds -->
+<div class="cloud" style="width:120px;height:60px;top:70px;left:-150px;"></div>
+<div class="cloud" style="width:160px;height:80px;top:140px;left:-350px;animation-duration:45s;"></div>
+<div class="cloud" style="width:100px;height:50px;top:40px;left:-500px;animation-duration:38s;"></div>
+
+<!-- 🌿 Ground -->
+<div id="hill2"></div>
+<div id="ground"></div>
+
+<!-- 🎮 UI -->
+<div id="score">Score: 0</div>
+<div id="skulls">Skulls: 0 / 3</div>
+
+<div id="legend">
+    <strong>Points:</strong><br>
+    🌸 +1<br>
+    🌼 +2<br>
+    🌻 +3<br>
+    💀 -5 (3 = Game Over)
+</div>
+
+<div id="basket">🧺</div>
+
+<!-- 🎮 Tutorial -->
+<div id="tutorialOverlay">
+    <div id="tutorialBox">
+        <h2>🌸 How to Play 🌸</h2>
+        <p>Move your mouse to control the basket 🧺</p>
+        <p>Catch flowers to earn points:</p>
+        <p>🌸 +1 🌼 +2 🌻 +3</p>
+        <p>⚠️ Avoid 💀 skulls!</p>
+        <p>Game ends after <strong>3 skulls</strong></p>
+        <button onclick="startGame()">Start Game</button>
+    </div>
+</div>
+
+<!-- 💀 Game Over -->
+<div id="gameOverScreen">
+    <div id="finalScore"></div>
+    <button onclick="location.reload()">Play Again</button>
+</div>
+
+<script>
+let basket = document.getElementById("basket");
+let scoreDisplay = document.getElementById("score");
+let skullDisplay = document.getElementById("skulls");
+let gameOverScreen = document.getElementById("gameOverScreen");
+let finalScore = document.getElementById("finalScore");
+
+let score = 0;
+let skullsCaught = 0;
+let gameRunning = false;
+
+const flowers = [
+    { emoji: "🌸", points: 1 },
+    { emoji: "🌼", points: 2 },
+    { emoji: "🌻", points: 3 },
+    { emoji: "💀", points: -5 }
+];
+
+function startGame() {
+    document.getElementById("tutorialOverlay").style.display = "none";
+    gameRunning = true;
+}
+
+document.addEventListener("mousemove", (e) => {
+    if (gameRunning) {
+        basket.style.left = e.clientX + "px";
+    }
+});
+
+function createFlower() {
+    if (!gameRunning) return;
+
+    let flowerType = flowers[Math.floor(Math.random() * flowers.length)];
+
+    let flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = flowerType.emoji;
+
+    flower.dataset.points = flowerType.points;
+    flower.dataset.isSkull = (flowerType.emoji === "💀");
+
+    flower.style.left = Math.random() * window.innerWidth + "px";
+    document.body.appendChild(flower);
+
+    let speed = 3 + Math.random() * 4;
+
+    let fall = setInterval(() => {
+        let top = flower.offsetTop;
+        flower.style.top = top + speed + "px";
+
+        let basketRect = basket.getBoundingClientRect();
+        let flowerRect = flower.getBoundingClientRect();
+
+        if (
+            flowerRect.bottom >= basketRect.top &&
+            flowerRect.left < basketRect.right &&
+            flowerRect.right > basketRect.left
+        ) {
+            score += parseInt(flower.dataset.points);
+            scoreDisplay.textContent = "Score: " + score;
+
+            if (flower.dataset.isSkull === "true") {
+                skullsCaught++;
+                skullDisplay.textContent = "Skulls: " + skullsCaught + " / 3";
+            }
+
+            flower.remove();
+            clearInterval(fall);
+
+            if (skullsCaught >= 3) {
+                endGame();
+            }
+        }
+
+        if (top > window.innerHeight) {
+            flower.remove();
+            clearInterval(fall);
+        }
+    }, 30);
+}
+
+let flowerInterval = setInterval(createFlower, 800);
+
+function endGame() {
+    gameRunning = false;
+    clearInterval(flowerInterval);
+
+    finalScore.textContent = "Game Over! Final Score: " + score;
+    gameOverScreen.style.display = "flex";
+}
+</script>
+
+</body>
+</html>

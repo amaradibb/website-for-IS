@@ -1,0 +1,246 @@
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background-color: pink;
+  color: #4a1528;
+  line-height: 1.7;
+  padding-bottom: 3rem;
+}
+
+/* ── Header ── */
+header {
+  background-color: #f472a0;
+  text-align: center;
+  padding: 3rem 1.5rem 2rem;
+  border-bottom: 3px solid #d4537e;
+}
+
+header h1 {
+  font-size: 2.8rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #4b1528;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  font-size: 1.05rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #72243e;
+}
+
+/* ── Nav ── */
+nav {
+  background-color: #ed93b1;
+  padding: 0.75rem 2rem;
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #d4537e;
+}
+
+nav a {
+  color: #4b1528;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* ── Main content ── */
+main {
+  max-width: 800px;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Section headings ── */
+h2 {
+  font-size: 1.6rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #4b1528;
+  margin-bottom: 1.25rem;
+  border-bottom: 2px solid #d4537e;
+  padding-bottom: 0.4rem;
+}
+
+/* ── DIV 1: Page wrapper div ── */
+div.page-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #4a1528;
+}
+
+/* ── DIV 2: Content block div ── */
+div.content-block {
+  background-color: #fce4ec;
+  border: 1.5px solid #d4537e;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+  color: #72243e;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+div.content-block h3 {
+  font-size: 1.2rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #4b1528;
+  margin-bottom: 0.75rem;
+}
+
+div.content-block p {
+  font-size: 0.95rem;
+  color: #72243e;
+  line-height: 1.7;
+}
+
+/* ── DIV 3: Sidebar div ── */
+div.sidebar {
+  float: right;
+  width: 220px;
+  background-color: #f9c8da;
+  border: 1.5px solid #d4537e;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin: 0 0 1.5rem 1.5rem;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #4b1528;
+}
+
+div.sidebar h4 {
+  font-size: 1rem;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #993556;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid #d4537e;
+  padding-bottom: 0.3rem;
+}
+
+div.sidebar p {
+  font-size: 0.88rem;
+  color: #72243e;
+  line-height: 1.6;
+}
+
+/* ── Flower cards ── */
+.flower-card {
+  background-color: #fce4ec;
+  border: 1.5px solid #d4537e;
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+  display: flex;
+  overflow: hidden;
+}
+
+.flower-card-body {
+  padding: 1.25rem 1.5rem;
+  flex: 1;
+}
+
+.flower-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.flower-header img {
+  width: 110px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #d4537e;
+  flex-shrink: 0;
+}
+
+.flower-header h3 {
+  font-size: 1.25rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #72243e;
+}
+
+.flower-header .rank {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #d4537e;
+  min-width: 2rem;
+}
+
+/* ── Lists ── */
+ol {
+  padding-left: 1.4rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #4a1528;
+}
+
+ul.attributes {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin-top: 0.25rem;
+}
+
+ul.attributes li {
+  font-size: 0.95rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #72243e;
+  margin: 0.2rem 0;
+}
+
+/* ── Video section ── */
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2px solid #d4537e;
+  margin-top: 1rem;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ── Anchor target ── */
+#anchor-target {
+  background-color: #fce4ec;
+  border: 1.5px solid #d4537e;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-top: 1rem;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#anchor-target p {
+  color: #72243e;
+}
+
+#anchor-target a {
+  color: #993556;
+}
+
+/* ── Footer ── */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #72243e;
+  font-size: 0.9rem;
+  margin-top: 2rem;
+  border-top: 2px solid #d4537e;
+}
+
+section {
+  margin-bottom: 3rem;
+}
